@@ -48,7 +48,7 @@ source_suffix = {
     '.rst': 'restructuredtext',
 }
 
-default_role = 'literal'  # allow single backticks for inline code refs
+default_role = 'literal'
 highlight_language = 'console'
 
 
@@ -62,6 +62,7 @@ html_theme = 'pydata_sphinx_theme'
 html_context = {'default_mode': 'dark'}
 
 html_static_path = ['_static']
+
 html_js_files = ['custom.js']
 html_css_files = ['custom.css']
 
