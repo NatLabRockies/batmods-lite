@@ -18,9 +18,22 @@ if TYPE_CHECKING:  # pragma: no cover
 
 
 class Simulation:
-
-    __slots__ = ['_yamlfile', '_yamlpath', '_t0', '_sv0', '_svdot0', '_lband',
-                 '_uband', '_algidx', 'c', 'bat', 'el', 'an', 'sep', 'ca']
+    __slots__ = [
+        '_yamlfile',
+        '_yamlpath',
+        '_t0',
+        '_sv0',
+        '_svdot0',
+        '_lband',
+        '_uband',
+        '_algidx',
+        'c',
+        'bat',
+        'el',
+        'an',
+        'sep',
+        'ca',
+    ]
 
     def __init__(self, yamlfile: str = 'graphite_nmc532') -> None:
         """
@@ -121,27 +134,34 @@ class Simulation:
         # Make meshes/pointers
         self.an.make_mesh()
         self.sep.make_mesh(xshift=self.an.thick, pshift=self.an.ptr['shift'])
-        self.ca.make_mesh(xshift=self.an.thick + self.sep.thick,
-                          pshift=self.an.ptr['shift'] + self.sep.ptr['shift'])
+        self.ca.make_mesh(
+            xshift=self.an.thick + self.sep.thick,
+            pshift=self.an.ptr['shift'] + self.sep.ptr['shift'],
+        )
 
         # Initialize potentials [V]
-        self.an.phi_0 = 0.
+        self.an.phi_0 = 0.0
 
         self.el.phi_0 = -self.an.get_Eeq(self.an.x_0)
 
-        self.ca.phi_0 = self.ca.get_Eeq(self.ca.x_0) \
-                      - self.an.get_Eeq(self.an.x_0)
+        self.ca.phi_0 = (
+            self.ca.get_Eeq(self.ca.x_0) - self.an.get_Eeq(self.an.x_0)
+        )  # fmt: skip
 
         # Initialize sv and svdot
-        self._t0 = 0.
-        self._sv0 = np.hstack([self.an.sv0(self.el), self.sep.sv0(self.el),
-                               self.ca.sv0(self.el)])
+        self._t0 = 0.0
+        self._sv0 = np.hstack(
+            [self.an.sv0(self.el), self.sep.sv0(self.el), self.ca.sv0(self.el)]
+        )
 
         self._svdot0 = np.zeros_like(self._sv0)
 
         # Algebraic indices
-        self._algidx = self.an.algidx().tolist() + self.sep.algidx().tolist() \
-                     + self.ca.algidx().tolist()
+        self._algidx = (
+            self.an.algidx().tolist()
+            + self.sep.algidx().tolist()
+            + self.ca.algidx().tolist()
+        )
 
         # Determine the bandwidth
         # self._lband, self._uband, _ = bandwidth(self)
@@ -177,26 +197,29 @@ class Simulation:
         from .._core._idasolver import bandwidth
         from bmlite.plotutils import format_ticks
 
-        t0 = 0.
-        y0 = np.hstack([self.an.sv0(self.el), self.sep.sv0(self.el),
-                        self.ca.sv0(self.el)])
+        t0 = 0.0
+        y0 = np.hstack(
+            [self.an.sv0(self.el), self.sep.sv0(self.el), self.ca.sv0(self.el)]
+        )
 
         yp0 = np.zeros_like(y0)
 
         step = {
             'mode': 'current',
             'units': 'C',
-            'value': lambda t: 0.,
+            'value': lambda t: 0.0,
         }
 
         userdata = (self, step)
 
-        lband, uband, j_pat = bandwidth(residuals, t0, y0, yp0, userdata,
-                                        return_pattern=True)
+        lband, uband, j_pat = bandwidth(
+            residuals, t0, y0, yp0, userdata, return_pattern=True
+        )
 
         if plot:
-            _, ax = plt.subplots(nrows=1, ncols=1, figsize=[4, 4],
-                                 layout='constrained')
+            _, ax = plt.subplots(
+                nrows=1, ncols=1, figsize=[4, 4], layout='constrained'
+            )
 
             ax.spy(j_pat)
             ax.text(0.1, 0.2, 'lband: ' + str(lband), transform=ax.transAxes)
@@ -281,14 +304,19 @@ class Simulation:
 
         soln = StepSolution(self, idasoln, timer)
 
-        self._t0 = soln.t[-1]
+        self._t0 = self._t0 + soln.t[-1]
         self._sv0 = soln.y[-1].copy()
         self._svdot0 = soln.yp[-1].copy()
 
         return soln
 
-    def run(self, expr: Experiment, reset_state: bool = True,
-            t_shift: float = 1e-3, bar: bool = False) -> CycleSolution:
+    def run(
+        self,
+        expr: Experiment,
+        reset_state: bool = True,
+        t_shift: float = 1e-3,
+        bar: bool = False,
+    ) -> CycleSolution:
         """
         Run a full experiment.
 
@@ -344,7 +372,7 @@ class Simulation:
         for i in iterator:
             solns.append(self.run_step(expr, i))
 
-        self._t0 = 0.
+        self._t0 = 0.0
         if reset_state:
             self.pre()
 
@@ -387,8 +415,14 @@ class _EventsFunction:
         self.values = limits[1::2]
         self.size = len(self.keys)
 
-    def __call__(self, t: float, sv: np.ndarray, svdot: np.ndarray,
-                 events: np.ndarray, inputs: dict) -> None:
+    def __call__(
+        self,
+        t: float,
+        sv: np.ndarray,
+        svdot: np.ndarray,
+        events: np.ndarray,
+        inputs: dict,
+    ) -> None:
         """
         Solver-structured events function.
 
