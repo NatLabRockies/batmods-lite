@@ -26,6 +26,7 @@ None.
 None.
 
 ### Bug Fixes
+- The `self._t0` trackers were not cumulative, so incorrectly trackted total time, now fixed ([#30](https://github.com/NatLabRockies/batmods-lite/pull/30))
 - `scipy >= 1.18` splines store modules and had issues pickling, this is now fixed ([#28](https://github.com/NatLabRockies/batmods-lite/pull/28)) 
 
 ### Breaking Changes
