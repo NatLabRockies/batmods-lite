@@ -15,7 +15,7 @@ None.
 None.
 
 ### Chores
-None.
+- Bump version on `main` branch and update docs switcher after 0.0.3 release ([#31](https://github.com/NatLabRockies/batmods-lite/pull/31))
 
 ## [v0.0.3](https://github.com/NatLabRockies/batmods-lite/tree/v0.0.3)
 

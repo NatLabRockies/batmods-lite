@@ -6,13 +6,13 @@
     },
     {
         "name": "stable",
-        "version": "0.0.2",
+        "version": "0.0.3",
         "url": "https://batmods-lite.readthedocs.io/en/stable/",
         "preferred": true
     },
     {
         "name": "0.0.x",
-        "version": "0.0.2",
+        "version": "0.0.3",
         "url": "https://batmods-lite.readthedocs.io/en/v0.0.x/"
     }
 ]
