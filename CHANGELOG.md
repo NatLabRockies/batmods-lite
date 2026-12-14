@@ -1,22 +1,5 @@
 # BATMODS-lite Changelog
 
-## [Unreleased](https://github.com/NatLabRockies/batmods-lite)
-
-### New Features
-None.
-
-### Optimizations
-None.
-
-### Bug Fixes
-None.
-
-### Breaking Changes
-None.
-
-### Chores
-None.
-
 ## [v0.0.3](https://github.com/NatLabRockies/batmods-lite/tree/v0.0.3)
 
 ### New Features
