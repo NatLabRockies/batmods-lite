@@ -23,7 +23,7 @@ json_url = 'https://batmods-lite.readthedocs.io/en/latest/_static/switcher.json'
 
 extensions = [
     'sphinx.ext.todo',
-    'autoapi.extension',
+    'autoapi.extension', 
     'sphinx.ext.autodoc',
     'sphinx.ext.napoleon', 
     'sphinx.ext.viewcode',
@@ -48,7 +48,7 @@ source_suffix = {
     '.rst': 'restructuredtext',
 }
 
-default_role = 'literal'  # allow single backticks for inline code refs
+default_role = 'literal'
 highlight_language = 'console'
 
 
@@ -89,7 +89,8 @@ html_theme_options = {
     'header_links_before_dropdown': 5, 
     'footer_start': ['copyright'],
     'footer_end': ['sphinx-version'],
-    'navbar_persistent': ['search-button-field'],
+    'navbar_persistent': ['search-button'],
+    'navbar_end': ['navbar-icon-links', 'theme-switcher'],
     'primary_sidebar_end': ['sidebar-ethical-ads'],
     'secondary_sidebar_items': ['page-toc'],
     'search_bar_text': 'Search...',

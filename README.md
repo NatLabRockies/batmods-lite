@@ -1,15 +1,10 @@
-<!-- <img alt='Logo' style='width: 75%; min-width: 250px; max-width: 500px;' 
- src='https://github.com/NatLabRockies/batmods-lite/blob/main/images/dark.png?raw=true#gh-dark-mode-only'/>
-<img alt='Logo' style='width: 75%; min-width: 250px; max-width: 500px;' 
- src='https://github.com/NatLabRockies/batmods-lite/blob/main/images/light.png?raw=true#gh-light-mode-only'/> -->
-
 # BATMODS-lite
 
 [![ci](https://github.com/NatLabRockies/batmods-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/NatLabRockies/batmods-lite/actions/workflows/ci.yml) &nbsp;
 [![license](https://img.shields.io/badge/license-BSD--3-blue.svg)](https://github.com/NatLabRockies/batmods-lite/blob/main/LICENSE) &nbsp;
-[![codecov](https://codecov.io/gh/NatLabRockies/batmods-lite/graph/badge.svg?token=MPuSOeIurf)](https://codecov.io/gh/NatLabRockies/batmods-lite) &nbsp;
+[![codecov](https://codecov.io/gh/NatLabRockies/batmods-lite/graph/badge.svg?token=MPuSOeIurf)](https://codecov.io/gh/NatLabRockies/batmods-lite) <br>
 [![pypi](https://img.shields.io/pypi/v/batmods-lite)](https://pypi.org/project/batmods-lite) &nbsp;
-<!-- [![downloads](https://static.pepy.tech/personalized-badge/batmods-lite?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=BRIGHTGREEN&left_text=pypi|downloads)](https://pepy.tech/projects/batmods-lite)  -->
+[![downloads](https://static.pepy.tech/personalized-badge/batmods-lite?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=BRIGHTGREEN&left_text=pypi|downloads)](https://pepy.tech/projects/batmods-lite) 
 
 ## Summary
 Battery Analysis and Training Models for Optimization and Design Studies (BATMODS) is a Python package with an API for pre-built battery models. The original purpose of the package was to quickly generate synthetic data for machine learning models to train with. However, the models are generally useful for any battery simulations or analysis. `BATMODS-lite` includes the following: 
@@ -40,7 +35,7 @@ import bmlite as bm
 sim = bm.SPM.Simulation()
 
 expr = bm.Experiment()
-expr.add_step('current_C', 2., (1350., 10.))
+expr.add_step('current_C', 2., (3600., 60.), limits=('voltage_V', 3.))
 
 soln = sim.run(expr)
 soln.simple_plot('time_s', 'voltage_V')
@@ -53,7 +48,7 @@ import bmlite as bm
 sim = bm.P2D.Simulation()
 
 expr = bm.Experiment()
-expr.add_step('current_C', 2., (1350., 10.))
+expr.add_step('current_C', 2., (3600., 60.), limits=('voltage_V', 3.))
 
 soln = sim.run(expr)
 soln.simple_plot('time_s', 'voltage_V')

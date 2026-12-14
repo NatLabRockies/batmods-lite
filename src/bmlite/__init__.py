@@ -1,7 +1,7 @@
 """
 Summary
 =======
-Battery Analysis and Training Models for Optimization and Degradation Studies
+Battery Analysis and Training Models for Optimization and Design Studies
 (BATMODS) is a Python package with an API for pre-built battery models. The
 original purpose of the package was to quickly generate synthetic data for
 machine learning models to train with. However, the models are generally useful
@@ -38,7 +38,7 @@ from . import materials
 from . import mesh
 from . import plotutils
 
-__version__ = '0.0.2'
+__version__ = '0.0.3.dev0'
 
 __all__ = [
     'Constants',
