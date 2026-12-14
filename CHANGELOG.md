@@ -3,7 +3,40 @@
 ## [Unreleased](https://github.com/NatLabRockies/batmods-lite)
 
 ### New Features
+None.
+
+### Optimizations
+None.
+
+### Bug Fixes
+None.
+
+### Breaking Changes
+None.
+
+### Chores
+None.
+
+## [v0.0.3](https://github.com/NatLabRockies/batmods-lite/tree/v0.0.3)
+
+### New Features
 - Drop support for python 3.10 and add support for python 3.15 ([#29](https://github.com/NatLabRockies/batmods-lite/pull/29))
+
+### Optimizations
+None.
+
+### Bug Fixes
+- `scipy >= 1.18` splines store modules and had issues pickling, this is now fixed ([#28](https://github.com/NatLabRockies/batmods-lite/pull/28)) 
+
+### Breaking Changes
+None.
+
+### Chores
+None.
+
+## [v0.0.2](https://github.com/NatLabRockies/batmods-lite/tree/v0.0.2)
+
+### New Features
 - Add slow NMC811 and GraphiteSiOx with the ability to pass OCV data as an input ([#27](https://github.com/NatLabRockies/batmods-lite/pull/27))
 - Remove `linspace` option for `tspan`, add auto timesteps as an option ([#26](https://github.com/NatLabRockies/batmods-lite/pull/26))
 - Adding NMC811 and GraphiteSiOx material for BatFIT calibrations ([#22](https://github.com/NatLabRockies/batmods-lite/pull/22))
@@ -24,7 +57,7 @@
 - Use a generic `bandwidth` function instead of having one per model subpackage
 
 ### Bug Fixes
-- `scipy >= 1.18` splines store modules and had issues pickling, this is now fixed ([#28](https://github.com/NatLabRockies/batmods-lite/pull/28)) 
+None.
 
 ### Breaking Changes
 - Remove `linspace` option for `tspan`, add auto timesteps as an option ([#26](https://github.com/NatLabRockies/batmods-lite/pull/26))
